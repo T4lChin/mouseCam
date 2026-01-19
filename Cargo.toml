@@ -1,0 +1,103 @@
+[package]
+name = "handflow"
+version = "0.1.0"
+edition = "2021"
+authors = ["HandFlow Contributors"]
+description = "Hand gesture control for macOS - Control your Mac with hand gestures via webcam"
+license = "MIT"
+repository = "https://github.com/[username]/handflow"
+readme = "README.md"
+keywords = ["gesture", "hand-tracking", "macos", "accessibility", "mediapipe"]
+categories = ["multimedia", "accessibility", "gui"]
+
+[dependencies]
+# ══════════════════════════════════════════════════════════════════════════════
+# ASYNC RUNTIME
+# ══════════════════════════════════════════════════════════════════════════════
+tokio = { version = "1.35", features = ["rt-multi-thread", "sync", "time", "macros"] }
+
+# ══════════════════════════════════════════════════════════════════════════════
+# ML INFERENCE - ONNX Runtime with CoreML for Apple Silicon
+# ══════════════════════════════════════════════════════════════════════════════
+ort = { version = "2.0", features = ["coreml"] }
+ndarray = "0.15"
+
+# ══════════════════════════════════════════════════════════════════════════════
+# CAMERA CAPTURE - AVFoundation native
+# ══════════════════════════════════════════════════════════════════════════════
+nokhwa = { version = "0.10", features = ["input-avfoundation"] }
+
+# ══════════════════════════════════════════════════════════════════════════════
+# IMAGE PROCESSING
+# ══════════════════════════════════════════════════════════════════════════════
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+
+# ══════════════════════════════════════════════════════════════════════════════
+# MOUSE & KEYBOARD CONTROL
+# ══════════════════════════════════════════════════════════════════════════════
+enigo = "0.2"
+rdev = "0.5"
+
+# ══════════════════════════════════════════════════════════════════════════════
+# GUI - egui for overlay and settings window
+# ══════════════════════════════════════════════════════════════════════════════
+eframe = { version = "0.27", features = ["persistence"] }
+egui = "0.27"
+
+# ══════════════════════════════════════════════════════════════════════════════
+# macOS NATIVE APIs
+# ══════════════════════════════════════════════════════════════════════════════
+cocoa = "0.25"
+objc = "0.2"
+core-foundation = "0.9"
+core-graphics = "0.23"
+
+# ══════════════════════════════════════════════════════════════════════════════
+# SYSTEM TRAY / MENUBAR
+# ══════════════════════════════════════════════════════════════════════════════
+tray-icon = "0.14"
+muda = "0.13"
+
+# ══════════════════════════════════════════════════════════════════════════════
+# GLOBAL HOTKEYS
+# ══════════════════════════════════════════════════════════════════════════════
+global-hotkey = "0.5"
+
+# ══════════════════════════════════════════════════════════════════════════════
+# CONFIGURATION
+# ══════════════════════════════════════════════════════════════════════════════
+serde = { version = "1.0", features = ["derive"] }
+toml = "0.8"
+directories = "5.0"
+
+# ══════════════════════════════════════════════════════════════════════════════
+# ERROR HANDLING & UTILITIES
+# ══════════════════════════════════════════════════════════════════════════════
+anyhow = "1.0"
+thiserror = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+parking_lot = "0.12"
+crossbeam-channel = "0.5"
+once_cell = "1.19"
+
+[build-dependencies]
+cc = "1.0"
+
+# ══════════════════════════════════════════════════════════════════════════════
+# PROFILES
+# ══════════════════════════════════════════════════════════════════════════════
+
+[profile.dev]
+opt-level = 1  # Light optimization even in dev for ML inference
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.release-fast]
+inherits = "release"
+lto = "thin"  # Faster compile, slightly less optimized

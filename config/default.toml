@@ -1,0 +1,130 @@
+# ══════════════════════════════════════════════════════════════════════════════
+# HandFlow Configuration
+# ══════════════════════════════════════════════════════════════════════════════
+# This is the default configuration file.
+# Copy to ~/.config/handflow/config.toml to customize.
+# ══════════════════════════════════════════════════════════════════════════════
+
+[general]
+# Language for UI (fr, en)
+language = "fr"
+
+# ══════════════════════════════════════════════════════════════════════════════
+# TRACKING SETTINGS
+# ══════════════════════════════════════════════════════════════════════════════
+[tracking]
+# Minimum confidence to detect a hand (0.0-1.0)
+# Higher = fewer false positives, might miss some detections
+detection_confidence = 0.7
+
+# Minimum confidence to track a hand (0.0-1.0)
+# Can be lower than detection since we already know there's a hand
+tracking_confidence = 0.5
+
+# Preferred hand (left, right, any)
+# "any" will use whichever hand is detected first
+preferred_hand = "any"
+
+# ══════════════════════════════════════════════════════════════════════════════
+# SMOOTHING (One Euro Filter)
+# ══════════════════════════════════════════════════════════════════════════════
+[smoothing]
+# Enable cursor smoothing
+enabled = true
+
+# Minimum cutoff frequency (Hz)
+# Lower = more stable but more lag
+# Range: 0.5 - 5.0, Default: 1.0
+min_cutoff = 1.0
+
+# Speed coefficient
+# Higher = more reactive to fast movements
+# Range: 0.001 - 0.1, Default: 0.007
+beta = 0.007
+
+# Derivative cutoff frequency (Hz)
+# Usually same as min_cutoff
+d_cutoff = 1.0
+
+# ══════════════════════════════════════════════════════════════════════════════
+# GESTURE SETTINGS
+# ══════════════════════════════════════════════════════════════════════════════
+[gestures]
+# Distance threshold for pinch detection (0.0-1.0 normalized)
+# Lower = need to pinch closer together
+pinch_threshold = 0.05
+
+# Velocity threshold for swipe detection (units/second)
+# Higher = need to swipe faster
+swipe_velocity = 0.5
+
+# Minimum duration to confirm a gesture (ms)
+# Higher = fewer accidental triggers, but less responsive
+hold_duration = 100
+
+# Cooldown between same gesture triggers (ms)
+# Prevents rapid-fire clicking
+cooldown = 300
+
+# ══════════════════════════════════════════════════════════════════════════════
+# CURSOR SETTINGS
+# ══════════════════════════════════════════════════════════════════════════════
+[cursor]
+# Cursor movement speed multiplier
+# 1.0 = 1:1 mapping, >1 = faster
+speed = 1.0
+
+# Acceleration curve (1.0 = linear, >1 = accelerated for large movements)
+acceleration = 1.5
+
+# Dead zone in center (0.0-0.1)
+# Prevents micro-movements when hand is still
+dead_zone = 0.02
+
+# ══════════════════════════════════════════════════════════════════════════════
+# MODE SETTINGS
+# ══════════════════════════════════════════════════════════════════════════════
+[modes]
+# Default mode at launch (desktop, presentation)
+default = "desktop"
+
+# Automatically switch to presentation mode when Keynote is active
+auto_switch = true
+
+# ══════════════════════════════════════════════════════════════════════════════
+# OVERLAY SETTINGS
+# ══════════════════════════════════════════════════════════════════════════════
+[overlay]
+# Show overlay on startup
+enabled = false
+
+# Show hand skeleton (21 landmarks connected)
+show_skeleton = true
+
+# Show detected gesture name
+show_gesture = true
+
+# Show FPS and latency stats
+show_stats = true
+
+# Overlay opacity (0.0-1.0)
+opacity = 0.8
+
+# Position on screen (top_left, top_right, bottom_left, bottom_right)
+position = "bottom_right"
+
+# Size in pixels [width, height]
+size = [320, 240]
+
+# ══════════════════════════════════════════════════════════════════════════════
+# KEYBOARD SHORTCUTS
+# ══════════════════════════════════════════════════════════════════════════════
+[shortcuts]
+# Toggle hand tracking on/off
+toggle = "cmd+shift+h"
+
+# Toggle debug overlay
+overlay = "cmd+shift+o"
+
+# Switch between Desktop and Presentation mode
+switch_mode = "cmd+shift+m"
